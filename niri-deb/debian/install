@@ -3,6 +3,9 @@ resources/niri-session usr/bin/
 resources/niri.service usr/lib/systemd/user/
 resources/niri-shutdown.target usr/lib/systemd/user/
 resources/niri.desktop usr/share/wayland-sessions/
+resources/rs.bxt.niri.desktop usr/share/applications/
+resources/niri.png usr/share/icons/hicolor/256x256/apps/
+resources/niri.svg usr/share/icons/hicolor/scalable/apps/
 resources/niri-portals.conf usr/share/xdg-desktop-portal/
 resources/default-config.kdl usr/share/doc/niri/
 README.md usr/share/doc/niri/

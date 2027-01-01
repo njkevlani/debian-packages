@@ -6,7 +6,7 @@ on:
       version:
         description: "niri release tag"
         required: true
-        default: "v25.11"
+        default: "v26.12"
 
 permissions:
   contents: write

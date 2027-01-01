@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: niri
-Upstream-Contact: https://github.com/YaLTeR/niri
-Source: https://github.com/YaLTeR/niri
+Upstream-Contact: https://github.com/niri-wm/niri
+Source: https://github.com/niri-wm/niri
 
 Files: *
 Copyright: 2023-2026 YaLTeR and contributors

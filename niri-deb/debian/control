@@ -5,8 +5,8 @@ Maintainer: Nilesh Kevlani <njkevlani@gmail.com>
 Build-Depends:
  debhelper-compat (= 13),
  build-essential,
- cargo,
- rustc,
+ cargo (>= 1.88),
+ rustc (>= 1.88),
  pkg-config,
  clang,
  libudev-dev,
@@ -27,12 +27,12 @@ Build-Depends:
  libpixman-1-dev
 Standards-Version: 4.7.3
 Rules-Requires-Root: no
-Homepage: https://github.com/YaLTeR/niri
+Homepage: https://github.com/niri-wm/niri
 
 Package: niri
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Suggests: alacritty, bash, fuzzel, mako, org.freedesktop.secrets, swaybg,
+Depends: ${shlibs:Depends}, ${misc:Depends}, libwayland-server0
+Suggests: alacritty, fuzzel, mako, org.freedesktop.secrets, swaybg,
  swaylock, waybar, xwayland-satellite, xdg-desktop-portal-gtk,
  xdg-desktop-portal-gnome
 Description: Scrollable-tiling Wayland compositor
