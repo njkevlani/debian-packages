@@ -1,18 +1,44 @@
 #!/usr/bin/make -f
+include /usr/share/dpkg/pkg-info.mk
+
 export DH_VERBOSE = 1
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
-export ZIG_GLOBAL_CACHE_DIR = /tmp/offline-cache
+export ZIG_GLOBAL_CACHE_DIR = /tmp/zig-global-cache
+export ZIG_LOCAL_CACHE_DIR = $(CURDIR)/.zig-cache
 
 %:
 	dh $@
 
 override_dh_auto_configure:
-	mkdir -p /tmp/offline-cache
-	./nix/build-support/fetch-zig-cache.sh
+	rm -rf /tmp/offline-cache /tmp/offline-sys /tmp/zig-global-cache
+	mkdir -p /tmp/offline-cache /tmp/offline-sys /tmp/zig-global-cache
+	ZIG_GLOBAL_CACHE_DIR=/tmp/offline-cache ./nix/build-support/fetch-zig-cache.sh
+	set -e; \
+	for f in /tmp/offline-cache/p/*.tar.gz; do \
+	  base="$$(basename "$$f" .tar.gz)"; \
+	  d="/tmp/offline-sys/$$base"; \
+	  mkdir -p "$$d"; \
+	  if [ "$$(tar -tzf "$$f" | cut -d/ -f2 | sort -u | wc -l)" -eq 1 ] && \
+	     [ -n "$$(tar -tzf "$$f" | awk -F/ 'NF>2 {print; exit}')" ]; then \
+	    n=2; \
+	  else \
+	    n=1; \
+	  fi; \
+	  tar -xzf "$$f" --strip-components="$$n" -C "$$d"; \
+	done
+	rm -rf /tmp/offline-cache
 
 override_dh_auto_install:
 	DESTDIR=$(CURDIR)/debian/ghostty zig build \
+	  --summary all \
 	  --prefix "/usr" \
-	  --system /tmp/offline-cache/p \
+	  --system /tmp/offline-sys \
 	  -Doptimize=ReleaseFast \
-	  -Dcpu=baseline
+	  -Dcpu=baseline \
+	  -Dpie=true \
+	  -Demit-docs=true \
+	  -Dversion-string="$(DEB_VERSION_UPSTREAM)" \
+	  -Dinstalled-exe-path="/usr/bin/ghostty"
+
+override_dh_strip:
+	dh_strip -Xlibghostty-vt.a
